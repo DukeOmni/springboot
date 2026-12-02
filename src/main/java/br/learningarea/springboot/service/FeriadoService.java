@@ -3,9 +3,10 @@ package br.learningarea.springboot.service;
 import br.learningarea.springboot.model.FeriadoModel;
 import br.learningarea.springboot.repository.FeriadoRepository;
 import org.springframework.data.crossstore.ChangeSetPersister.NotFoundException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 
 @Service
 public class FeriadoService {
@@ -16,8 +17,8 @@ public class FeriadoService {
         this.feriadoRepository = feriadoRepository;
     }
 
-    public List<FeriadoModel> listFeriado(){
-        return feriadoRepository.findAll();
+    public Page<FeriadoModel> listFeriado(Pageable pageable){
+        return feriadoRepository.findAll(pageable);
     }
     public FeriadoModel findFeriado(final Long id) throws NotFoundException {
         return feriadoRepository.findById(id).orElseThrow(NotFoundException::new);

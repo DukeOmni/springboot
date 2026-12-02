@@ -2,11 +2,12 @@ package br.learningarea.springboot.controller;
 
 import br.learningarea.springboot.model.FeriadoModel;
 import br.learningarea.springboot.service.FeriadoService;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.crossstore.ChangeSetPersister.NotFoundException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/feriado")
@@ -19,8 +20,8 @@ public class FeriadoController {
     }
 
     @GetMapping
-    public List<FeriadoModel> listFeriado(){
-        return feriadoService.listFeriado();
+    public Page<FeriadoModel> listFeriado(@ParameterObject Pageable pageable){
+        return feriadoService.listFeriado(pageable);
     }
     @PostMapping
     public FeriadoModel createFeriado(@RequestBody FeriadoModel feriadoModel){

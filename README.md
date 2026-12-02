@@ -2,11 +2,15 @@
 
 ## JPA and Hibernate basics
  JPA is the specification compared with Hibernate which is the implementation.
-### Need for annotations
-@Entity and @Table are not the same. Entity is required, without it hibernate ignores the class, and override default naming using property "name".
-Table is used for naming, schema, catalog, uniqueConstraints, indexes, and overrides entity and default spring naming strategy.
-@Id is required in every entity class. Speaking of identities, always use wrapper classes, because the default on those is null which is not ambiguous so save() updates without any extra code.
-@GeneratedValue is optional, use only if the JPA should create the ID. The strategies are: IDENTITY, slow(doesnt support batch insert) because it makes a insert immediately to get the id back. SEQUENCE best performance, preallocate ids (which you can specify the size with allocationSize), UUID needs his on branch.
+### Pagination and Sort
+Methods such findAll() or derived findAllBy() risks loading every entity on memory causing
+OutOfMemoryError, also hibernate has to manage every fetched object and in case of lazy relations
+can trigger n+1 problem, tying DB connection and request thread for a long time. Pagination
+solves that, also prevent DOS attacks.
 
-@Column options: nullable, length and unique
-Basic types, @Enumerated (use STRING, not ORDINAL) and @Lob 
+Sorting makes viewing data easy, spring inserts inside pageable object.
+
+### Slice
+Slice solves the problem of count() query, which pagination may cause. Slice don't worry about
+all the rows, so it fits infinite scrolling or a show more, button.
+
